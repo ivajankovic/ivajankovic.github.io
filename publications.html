@@ -72,7 +72,7 @@
       background: #e2e8f0;
       color: var(--deep-blue);
       border: none;
-      padding: 0.35rem 0.85rem;
+      padding: 0.35rem 0.9rem;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 600;
@@ -89,8 +89,8 @@
     .pub-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.6rem;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
     }
 
     .pub-tag {
@@ -99,8 +99,16 @@
       border: 1px solid #cbd5e1;
       font-size: 0.75rem;
       font-weight: 600;
-      padding: 0.2rem 0.65rem;
+      padding: 0.2rem 0.7rem;
       border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pub-tag:hover {
+      background-color: var(--deep-blue);
+      color: #ffffff;
+      border-color: var(--deep-blue);
     }
     
     .section-title { font-size: 1.6rem; color: var(--deep-blue); border-bottom: 2px solid var(--card-bg); padding-bottom: 0.5rem; margin-bottom: 0.5rem; }
@@ -195,6 +203,42 @@
       margin-bottom: 0.25rem;
     }
 
+    /* Paper Figures Container inside Abstract */
+    .paper-figures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .figure-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .figure-card.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .figure-card svg {
+      width: 100%;
+      height: auto;
+      max-height: 165px;
+    }
+
+    .figure-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      text-align: center;
+      line-height: 1.35;
+    }
+
     /* Screenshot Styling */
     .pub-screenshot {
       display: flex;
@@ -248,6 +292,7 @@
       .sidebar { width: 100%; height: auto; position: relative; padding: 2rem; }
       .main-content { margin-left: 0; padding: 2rem; }
       .pub-content { grid-template-columns: 1fr; }
+      .paper-figures { grid-template-columns: 1fr; }
       .pub-screenshot img { max-width: 100%; }
     }
   </style>
@@ -277,26 +322,30 @@
     <div class="search-container">
       <input type="text" id="pubSearch" class="search-input" placeholder="Search publications by title, author, keyword, or tag..." onkeyup="filterPublications()">
       <div class="filter-tags">
-        <span>Quick filter:</span>
-        <button type="button" class="filter-btn active" onclick="setTagFilter('all', this)">All</button>
-        <button type="button" class="filter-btn" onclick="setTagFilter('molecular networks and dynamical systems', this)">Molecular Networks and Dynamical Systems</button>
+        <span>Filter by topic:</span>
+        <button type="button" class="filter-btn active" data-filter="all" onclick="setTagFilter('all', this)">All</button>
+        <button type="button" class="filter-btn" data-filter="molecular networks" onclick="setTagFilter('molecular networks', this)">Molecular Networks</button>
+        <button type="button" class="filter-btn" data-filter="dynamical systems" onclick="setTagFilter('dynamical systems', this)">Dynamical Systems</button>
       </div>
     </div>
 
-    <!-- PhD Research Section -->
+    <!-- ========================================================= -->
+    <!-- PhD Research Section                                      -->
+    <!-- ========================================================= -->
     <h2 class="section-title">PhD Research</h2>
 
     <!-- SUB-CATEGORY: Preprints -->
     <h3 class="sub-section-title">Preprints</h3>
 
     <!-- PhD Preprint 1 -->
-    <details class="publication-item" data-tags="molecular networks and dynamical systems" open>
+    <details class="publication-item" data-tags="molecular networks,dynamical systems" open>
       <summary>
         <span class="pub-title">Feedback and Resource Competition in Incoherent Feedforward Loops: When Is Cumulative Dose Ordering Preserved?</span>
-        <span class="pub-authors">Iva Janković, Fabiana Calandra, Giansimone Perrino, Velia Siciliano and Filippo Menolascina</span>
+        <span class="pub-authors">Iva Janković, Fabiana Calandra, Giansimone Perrino, Velia Siciliano, and Filippo Menolascina</span>
         <span class="pub-venue">arXiv Preprint (arXiv:2611.22710v1), 2026.</span>
         <div class="pub-tags">
-          <span class="pub-tag">Molecular Networks and Dynamical Systems</span>
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('molecular networks')">Molecular Networks</span>
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
         </div>
       </summary>
       
@@ -304,28 +353,213 @@
         <div class="pub-abstract">
           <h4>Abstract</h4>
           <p>
-            Biochemical coupling can change the expression levels and timing predicted by an incoherent feedforward loop (IFFL) model without changing cumulative dose ordering. We derive ordering conditions using shared-production identities and Metzler comparison bounds, with tail guarantees beyond finite computation. A nonlinear example exhibits delayed slope reversal at a fixed dose, on an O(1/η) timescale as pathway mismatch η vanishes. At one fixed joint fit, validated bounds establish decreasing cumulative output across 20-100 ng nominal burden, from zero to full target loading, at every positive finite observation time for a translation-blocking model and an RNA-decay model. Full loading at 20 ng reduces 48-hour cumulative output by 13.35% and 10.18%, respectively, while endpoint concentration in the first model changes by only +0.15%. Preserved ordering therefore does not ensure quantitative agreement.
+            Biochemical coupling can change the expression levels and timing predicted by an incoherent feedforward loop (IFFL) model without changing cumulative dose ordering. We derive ordering conditions using shared-production identities and Metzler comparison bounds, with tail guarantees beyond finite computation. A nonlinear example exhibits delayed slope reversal at a fixed dose, on an O(1/&eta;) timescale as pathway mismatch &eta; vanishes. At one fixed joint fit, validated bounds establish decreasing cumulative output across 20&ndash;100 ng nominal burden, from zero to full target loading, at every positive finite observation time for a translation-blocking model and an RNA-decay model. Full loading at 20 ng reduces 48-hour cumulative output by 13.35% and 10.18%, respectively, while endpoint concentration in the first model changes by only +0.15%. Preserved ordering therefore does not ensure quantitative agreement.
           </p>
+
+          <!-- Context Figures from the IFFL Paper -->
+          <div class="paper-figures">
+            <!-- Figure 1: IFFL Circuit & DNA Compensation -->
+            <div class="figure-card">
+              <svg viewBox="0 0 320 155" xmlns="http://www.w3.org/2000/svg" aria-label="Fig 1: Opposing IFFL pathways and DNA abundance compensation">
+                <defs>
+                  <marker id="arrowGreen" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#15803d"/>
+                  </marker>
+                  <marker id="arrowDark" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/>
+                  </marker>
+                </defs>
+                <!-- (a) IFFL Motif -->
+                <text x="12" y="16" font-size="11" font-weight="700" fill="#0A1C35">(a) IFFL Motif</text>
+                <circle cx="30" cy="82" r="16" fill="#f1f5f9" stroke="#0A1C35" stroke-width="1.5"/>
+                <text x="30" y="85" font-size="9.5" font-weight="600" text-anchor="middle" fill="#0A1C35">Input</text>
+                
+                <circle cx="88" cy="40" r="16" fill="#fef2f2" stroke="#D50032" stroke-width="1.5"/>
+                <text x="88" y="43" font-size="8.5" font-weight="600" text-anchor="middle" fill="#D50032">Reg.</text>
+
+                <circle cx="145" cy="82" r="16" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+                <text x="145" y="85" font-size="9" font-weight="600" text-anchor="middle" fill="#15803d">Output</text>
+
+                <!-- Edges -->
+                <line x1="43" y1="71" x2="72" y2="50" stroke="#15803d" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+                <line x1="46" y1="82" x2="125" y2="82" stroke="#15803d" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+                <text x="86" y="95" font-size="8.5" fill="#15803d" text-anchor="middle">Direct (+)</text>
+                <!-- Repression bar -->
+                <line x1="101" y1="50" x2="130" y2="70" stroke="#D50032" stroke-width="1.5"/>
+                <line x1="126" y1="74" x2="134" y2="66" stroke="#D50032" stroke-width="2"/>
+                <text x="132" y="45" font-size="8.5" fill="#D50032" text-anchor="middle">Indirect (&minus;)</text>
+
+                <!-- (b) DNA Compensation -->
+                <text x="180" y="16" font-size="11" font-weight="700" fill="#0A1C35">(b) Compensation</text>
+                <line x1="195" y1="120" x2="305" y2="120" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arrowDark)"/>
+                <line x1="195" y1="120" x2="195" y2="30" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arrowDark)"/>
+                <line x1="195" y1="115" x2="295" y2="42" stroke="#D50032" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <path d="M195,115 Q215,72 295,70" fill="none" stroke="#15803d" stroke-width="1.8"/>
+                <text x="250" y="136" font-size="8.5" fill="#475569" text-anchor="middle">DNA abundance</text>
+                <text x="275" y="38" font-size="8" fill="#D50032" text-anchor="end">No IFFL</text>
+                <text x="295" y="63" font-size="8" font-weight="600" fill="#15803d" text-anchor="end">With IFFL</text>
+              </svg>
+              <span class="figure-caption"><strong>Fig. 1:</strong> Opposing IFFL pathways (a) and reduced sensitivity to DNA template abundance (b).</span>
+            </div>
+
+            <!-- Figure 2: Endpoint vs Cumulative Output -->
+            <div class="figure-card">
+              <svg viewBox="0 0 320 155" xmlns="http://www.w3.org/2000/svg" aria-label="Fig 2: Concentration over time vs cumulative area under curves">
+                <defs>
+                  <marker id="axisArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/>
+                  </marker>
+                </defs>
+                <!-- Left panel: Concentration over time -->
+                <text x="95" y="15" font-size="10.5" font-weight="700" fill="#0A1C35" text-anchor="middle">Concentration over time</text>
+                <line x1="25" y1="122" x2="180" y2="122" stroke="#1e293b" stroke-width="1.3" marker-end="url(#axisArrow)"/>
+                <line x1="25" y1="122" x2="25" y2="28" stroke="#1e293b" stroke-width="1.3" marker-end="url(#axisArrow)"/>
+                <line x1="168" y1="32" x2="168" y2="122" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+                
+                <!-- q2 higher curve -->
+                <path d="M25,122 C45,25 75,45 115,92 C135,112 152,116 168,118 L168,122 Z" fill="rgba(21, 128, 61, 0.16)"/>
+                <path d="M25,122 C45,25 75,45 115,92 C135,112 152,116 168,118" fill="none" stroke="#15803d" stroke-width="1.8"/>
+                
+                <!-- q1 lower curve -->
+                <path d="M25,122 C50,75 85,78 125,98 C145,107 158,110 168,112 L168,122 Z" fill="rgba(213, 0, 50, 0.12)"/>
+                <path d="M25,122 C50,75 85,78 125,98 C145,107 158,110 168,112" fill="none" stroke="#D50032" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+                <text x="25" y="135" font-size="9" fill="#1e293b" text-anchor="middle">0</text>
+                <text x="168" y="135" font-size="9" font-style="italic" fill="#1e293b" text-anchor="middle">T</text>
+                <text x="100" y="147" font-size="9" fill="#475569" text-anchor="middle">Time</text>
+                <text x="128" y="34" font-size="8.5" fill="#15803d" font-weight="600">&mdash; q&#8322; (higher)</text>
+                <text x="128" y="46" font-size="8.5" fill="#D50032">-- q&#8321; (lower)</text>
+
+                <!-- Right panel: Area under curves -->
+                <text x="255" y="15" font-size="10.5" font-weight="700" fill="#0A1C35" text-anchor="middle">Area C&#x209C;(q&#8322;) &gt; C&#x209C;(q&#8321;)</text>
+                <line x1="205" y1="122" x2="305" y2="122" stroke="#1e293b" stroke-width="1.3" marker-end="url(#axisArrow)"/>
+                <line x1="205" y1="122" x2="205" y2="32" stroke="#1e293b" stroke-width="1.3" marker-end="url(#axisArrow)"/>
+                <rect x="222" y="74" width="22" height="48" fill="rgba(213, 0, 50, 0.18)" stroke="#D50032" stroke-width="1.3"/>
+                <rect x="260" y="48" width="22" height="74" fill="rgba(21, 128, 61, 0.2)" stroke="#15803d" stroke-width="1.3"/>
+                <text x="233" y="135" font-size="9" fill="#1e293b" text-anchor="middle">q&#8321;</text>
+                <text x="271" y="135" font-size="9" fill="#1e293b" text-anchor="middle">q&#8322;</text>
+                <text x="255" y="147" font-size="9" fill="#475569" text-anchor="middle">Cumulative output</text>
+              </svg>
+              <span class="figure-caption"><strong>Fig. 2:</strong> Higher dose <em>q</em>&#8322; yields a lower endpoint at <em>T</em> but strictly larger cumulative output <em>C<sub>T</sub></em>.</span>
+            </div>
+
+            <!-- Figure 3: Shared Translation Coupling -->
+            <div class="figure-card full-width">
+              <svg viewBox="0 0 540 130" xmlns="http://www.w3.org/2000/svg" aria-label="Fig 3: Shared translation couples output and repressor production">
+                <defs>
+                  <marker id="sysArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                    <path d="M0,0 L6,3 L0,6 Z" fill="#0A1C35"/>
+                  </marker>
+                </defs>
+                <!-- Burden demand -->
+                <rect x="14" y="34" width="110" height="40" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+                <text x="69" y="51" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle">Burden demand</text>
+                <text x="69" y="64" font-size="9" fill="#475569" text-anchor="middle">b = k / &kappa;_K</text>
+
+                <!-- Shared translation factor -->
+                <rect x="172" y="30" width="142" height="48" rx="5" fill="#eff6ff" stroke="#0A1C35" stroke-width="1.6"/>
+                <text x="243" y="50" font-size="10" font-weight="700" fill="#0A1C35" text-anchor="middle">Shared translation</text>
+                <text x="243" y="65" font-size="9.5" fill="#0A1C35" text-anchor="middle">factor 1 / D</text>
+
+                <!-- Repressor Z -->
+                <rect x="372" y="28" width="110" height="40" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+                <text x="427" y="45" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle">Repressor Z</text>
+                <text x="427" y="58" font-size="8.5" fill="#475569" text-anchor="middle">Rate: F / D</text>
+
+                <!-- Output Protein Y -->
+                <rect x="188" y="88" width="110" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+                <text x="243" y="104" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle">Output protein Y</text>
+                <text x="243" y="117" font-size="8.5" fill="#475569" text-anchor="middle">Rate: v_G a / D</text>
+
+                <!-- Effective target RNA -->
+                <rect x="362" y="88" width="130" height="36" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+                <text x="427" y="104" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle">Effective target RNA</text>
+                <text x="427" y="117" font-size="8.5" fill="#475569" text-anchor="middle">a = m + &omega;c</text>
+
+                <!-- Connections -->
+                <!-- Burden inhibition -->
+                <line x1="124" y1="54" x2="168" y2="54" stroke="#0A1C35" stroke-width="1.4"/>
+                <line x1="168" y1="48" x2="168" y2="60" stroke="#0A1C35" stroke-width="1.8"/>
+
+                <!-- Translation -> Repressor -->
+                <line x1="314" y1="48" x2="367" y2="48" stroke="#0A1C35" stroke-width="1.4" marker-end="url(#sysArrow)"/>
+
+                <!-- Translation -> Output -->
+                <line x1="243" y1="78" x2="243" y2="84" stroke="#0A1C35" stroke-width="1.4" marker-end="url(#sysArrow)"/>
+
+                <!-- Target RNA -> Output -->
+                <line x1="362" y1="106" x2="303" y2="106" stroke="#0A1C35" stroke-width="1.4" marker-end="url(#sysArrow)"/>
+
+                <!-- Repressor -> Target RNA (repression) -->
+                <line x1="427" y1="68" x2="427" y2="84" stroke="#0A1C35" stroke-width="1.4"/>
+                <line x1="421" y1="84" x2="433" y2="84" stroke="#0A1C35" stroke-width="1.8"/>
+                <text x="462" y="79" font-size="8.5" fill="#475569">repression</text>
+
+                <!-- Target demand feedback loop (red) -->
+                <path d="M492,106 L516,106 L516,14 L243,14 L243,26" fill="none" stroke="#D50032" stroke-width="1.6"/>
+                <line x1="237" y1="26" x2="249" y2="26" stroke="#D50032" stroke-width="2"/>
+                <text x="380" y="10" font-size="9" font-weight="600" fill="#D50032" text-anchor="middle">Target demand &epsilon;a / &kappa;_G</text>
+              </svg>
+              <span class="figure-caption"><strong>Fig. 3:</strong> Shared translation couples output and repressor production; target RNA demand competes for shared ribosomes and relieves repression.</span>
+            </div>
+          </div>
         </div>
+
         <div class="pub-screenshot">
           <a href="https://arxiv.org/html/2611.22710v1" target="_blank" rel="noopener noreferrer" class="btn-download">Read HTML Preprint (arXiv)</a>
           <a href="https://arxiv.org/pdf/2611.22710" target="_blank" rel="noopener noreferrer" class="btn-download secondary">View PDF (arXiv)</a>
+          <a href="https://github.com/ivajankovic/Feedback-and-Resource-Competition-in-IFFLs" target="_blank" rel="noopener noreferrer" class="btn-download secondary">Reproducibility Code (GitHub)</a>
         </div>
       </div>
     </details>
 
-    <!-- Undergraduate Research Section -->
+    <!-- SUB-CATEGORY: Posters -->
+    <h3 class="sub-section-title">Posters</h3>
+
+    <!-- PhD Poster 1: Oxford Biological Control Systems -->
+    <details class="publication-item" data-tags="molecular networks,dynamical systems">
+      <summary>
+        <span class="pub-title">Towards Dynamically Certifiable Gene Regulatory Networks</span>
+        <span class="pub-authors">Iva Janković and Wouter Jongeneel</span>
+        <span class="pub-venue">Biological Control Systems 2026, University of Oxford, UK, September 14&ndash;15, 2026.</span>
+        <div class="pub-tags">
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('molecular networks')">Molecular Networks</span>
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
+        </div>
+      </summary>
+      
+      <div class="pub-content">
+        <div class="pub-abstract">
+          <h4>Abstract & Overview</h4>
+          <ul>
+            <li><strong>Question:</strong> Can we organise uncertain signed Gene Regulatory Networks (GRNs) by a structural dynamical certificate before fixing detailed kinetics?</li>
+            <li><strong>Constructive Certification:</strong> Encoding the monotonicity certificate directly in continuous edge-score space defines a certified region formed by a union of convex chambers; sampling inside a chamber generates certified Top-<em>K</em> GRNs.</li>
+            <li><strong>Labelled Certificate Loss & Minimal Witness:</strong> Crossing a ranking boundary replaces a signed interaction and identifies the exact entering interaction responsible for losing monotonicity, extracting a minimum-cardinality negative signed cycle (minimal witness) explaining why certification failed.</li>
+          </ul>
+        </div>
+        <div class="pub-screenshot">
+          <a href="downloads/Biocontrol_26.pdf" class="btn-download" download>Download Poster (.pdf)</a>
+        </div>
+      </div>
+    </details>
+
+    <!-- ========================================================= -->
+    <!-- Undergraduate Research Section                            -->
+    <!-- ========================================================= -->
     <h2 class="section-title" style="margin-top: 3.5rem;">Undergraduate Research</h2>
 
     <!-- SUB-CATEGORY: Conference Proceedings -->
     <h3 class="sub-section-title">Conference Proceedings</h3>
 
     <!-- Publication 1 -->
-    <details class="publication-item">
+    <details class="publication-item" data-tags="dynamical systems">
       <summary>
         <span class="pub-title">Non-integer Approach to Modelling Compartments of Cardiovascular Circulatory System</span>
         <span class="pub-authors">Iva Janković and Mirna Kapetina Radović</span>
         <span class="pub-venue">Proceedings of 3rd International Workshop on Mathematical Modeling and Scientific Computing, EPIC Series in Computing, Volume 104, 2024.</span>
+        <div class="pub-tags">
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
+        </div>
       </summary>
       
       <div class="pub-content">
@@ -344,11 +578,14 @@
     </details>
 
     <!-- Publication 2 -->
-    <details class="publication-item">
+    <details class="publication-item" data-tags="dynamical systems">
       <summary>
         <span class="pub-title">Predictive Simulations Capture the Effect of Changing Stride Length and Speed on Lower Body Kinematics</span>
         <span class="pub-authors">Iva Janković, Filippo Maceratesi, Míriam Febrer-Nafría</span>
         <span class="pub-venue">The 6th International Conference Mechanical Engineering in XXI Century, December 14-15, 2023, Niš, Serbia.</span>
+        <div class="pub-tags">
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
+        </div>
       </summary>
       
       <div class="pub-content">
@@ -366,11 +603,14 @@
     </details>
 
     <!-- Publication 3 -->
-    <details class="publication-item">
+    <details class="publication-item" data-tags="dynamical systems">
       <summary>
         <span class="pub-title">Parameter Identification of Viscoelastic Materials Using Different Deformation Velocities</span>
         <span class="pub-authors">Iva R. Janković, Nenad M. Grahovac, Miodrag M. Žigić</span>
         <span class="pub-venue">9th International Congress of the Serbian Society of Mechanics, July 5-7, 2023, Vrnjačka Banja, Serbia.</span>
+        <div class="pub-tags">
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
+        </div>
       </summary>
       
       <div class="pub-content">
@@ -392,11 +632,14 @@
     <h3 class="sub-section-title">Poster Presentations</h3>
     
     <!-- Poster 1 -->
-    <details class="publication-item">
+    <details class="publication-item" data-tags="dynamical systems">
       <summary>
         <span class="pub-title">Parameter Identification of Viscoelastic Materials Using Different Deformation Velocities</span>
         <span class="pub-authors">Iva R. Janković, Nenad M. Grahovac, Miodrag M. Žigić</span>
         <span class="pub-venue">Summer School “Mechanics of active soft materials: experiments, theory, numerics, and applications”</span>
+        <div class="pub-tags">
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
+        </div>
       </summary>
       
       <div class="pub-content">
@@ -420,7 +663,7 @@
 
   <script>
     function filterPublications() {
-      const query = document.getElementById('pubSearch').value.toLowerCase();
+      const query = document.getElementById('pubSearch').value.toLowerCase().trim();
       const items = document.querySelectorAll('.publication-item');
 
       items.forEach(item => {
@@ -432,6 +675,16 @@
           item.style.display = 'none';
         }
       });
+
+      // Sync active filter pill if query matches a tag button
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const filterVal = btn.getAttribute('data-filter');
+        if ((query === '' && filterVal === 'all') || query === filterVal) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
     }
 
     function setTagFilter(tag, btn) {
@@ -439,14 +692,18 @@
       btn.classList.add('active');
 
       const searchInput = document.getElementById('pubSearch');
-      if (tag === 'all') {
-        searchInput.value = '';
-      } else {
-        searchInput.value = tag;
-      }
+      searchInput.value = (tag === 'all') ? '' : tag;
       filterPublications();
+    }
+
+    function triggerTag(tag) {
+      const matchingBtn = document.querySelector(`.filter-btn[data-filter="${tag}"]`);
+      if (matchingBtn) {
+        setTagFilter(tag, matchingBtn);
+      }
     }
   </script>
 
 </body>
+</html>
 </html>
