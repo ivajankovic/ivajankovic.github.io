@@ -231,6 +231,13 @@
       max-height: 165px;
     }
 
+    .figure-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
     .figure-caption {
       font-size: 0.78rem;
       color: var(--text-muted);
@@ -326,6 +333,9 @@
         <button type="button" class="filter-btn active" data-filter="all" onclick="setTagFilter('all', this)">All</button>
         <button type="button" class="filter-btn" data-filter="molecular networks" onclick="setTagFilter('molecular networks', this)">Molecular Networks</button>
         <button type="button" class="filter-btn" data-filter="dynamical systems" onclick="setTagFilter('dynamical systems', this)">Dynamical Systems</button>
+        <button type="button" class="filter-btn" data-filter="cardiovascular system modeling" onclick="setTagFilter('cardiovascular system modeling', this)">Cardiovascular System Modeling</button>
+        <button type="button" class="filter-btn" data-filter="biomechanics & optimal control" onclick="setTagFilter('biomechanics & optimal control', this)">Biomechanics &amp; Optimal Control</button>
+        <button type="button" class="filter-btn" data-filter="viscoelasticity & fractional calculus" onclick="setTagFilter('viscoelasticity & fractional calculus', this)">Viscoelasticity &amp; Fractional Calculus</button>
       </div>
     </div>
 
@@ -477,20 +487,11 @@
                 <text x="427" y="117" font-size="8.5" fill="#475569" text-anchor="middle">a = m + &omega;c</text>
 
                 <!-- Connections -->
-                <!-- Burden inhibition -->
                 <line x1="124" y1="54" x2="168" y2="54" stroke="#0A1C35" stroke-width="1.4"/>
                 <line x1="168" y1="48" x2="168" y2="60" stroke="#0A1C35" stroke-width="1.8"/>
-
-                <!-- Translation -> Repressor -->
                 <line x1="314" y1="48" x2="367" y2="48" stroke="#0A1C35" stroke-width="1.4" marker-end="url(#sysArrow)"/>
-
-                <!-- Translation -> Output -->
                 <line x1="243" y1="78" x2="243" y2="84" stroke="#0A1C35" stroke-width="1.4" marker-end="url(#sysArrow)"/>
-
-                <!-- Target RNA -> Output -->
                 <line x1="362" y1="106" x2="303" y2="106" stroke="#0A1C35" stroke-width="1.4" marker-end="url(#sysArrow)"/>
-
-                <!-- Repressor -> Target RNA (repression) -->
                 <line x1="427" y1="68" x2="427" y2="84" stroke="#0A1C35" stroke-width="1.4"/>
                 <line x1="421" y1="84" x2="433" y2="84" stroke="#0A1C35" stroke-width="1.8"/>
                 <text x="462" y="79" font-size="8.5" fill="#475569">repression</text>
@@ -517,7 +518,7 @@
     <h3 class="sub-section-title">Posters</h3>
 
     <!-- PhD Poster 1: Oxford Biological Control Systems -->
-    <details class="publication-item" data-tags="molecular networks,dynamical systems">
+    <details class="publication-item" data-tags="molecular networks,dynamical systems" open>
       <summary>
         <span class="pub-title">Towards Dynamically Certifiable Gene Regulatory Networks</span>
         <span class="pub-authors">Iva Janković and Wouter Jongeneel</span>
@@ -530,12 +531,20 @@
       
       <div class="pub-content">
         <div class="pub-abstract">
-          <h4>Abstract & Overview</h4>
+          <h4>Abstract &amp; Overview</h4>
           <ul>
             <li><strong>Question:</strong> Can we organise uncertain signed Gene Regulatory Networks (GRNs) by a structural dynamical certificate before fixing detailed kinetics?</li>
             <li><strong>Constructive Certification:</strong> Encoding the monotonicity certificate directly in continuous edge-score space defines a certified region formed by a union of convex chambers; sampling inside a chamber generates certified Top-<em>K</em> GRNs.</li>
-            <li><strong>Labelled Certificate Loss & Minimal Witness:</strong> Crossing a ranking boundary replaces a signed interaction and identifies the exact entering interaction responsible for losing monotonicity, extracting a minimum-cardinality negative signed cycle (minimal witness) explaining why certification failed.</li>
+            <li><strong>Labelled Certificate Loss &amp; Minimal Witness:</strong> Crossing a ranking boundary replaces a signed interaction and identifies the exact entering interaction responsible for losing monotonicity, extracting a minimum-cardinality negative signed cycle (minimal witness) explaining why certification failed.</li>
           </ul>
+
+          <!-- Graphical Abstract from Biological Control Systems Poster -->
+          <div class="paper-figures">
+            <div class="figure-card full-width">
+              <img src="downloads/summary_graphical_abstract_v7.jpg" alt="Graphical summary: Uncertain signed GRN to Monotonicity region, Valid Top-K, and Labelled certificate loss">
+              <span class="figure-caption"><strong>Overview:</strong> Geometric workflow mapping continuous interaction scores to convex monotonicity chambers, certified Top-<em>K</em> GRN topologies, and labelled certificate-loss boundaries with minimal witnesses.</span>
+            </div>
+          </div>
         </div>
         <div class="pub-screenshot">
           <a href="downloads/Biocontrol_26.pdf" class="btn-download" download>Download Poster (.pdf)</a>
@@ -552,13 +561,13 @@
     <h3 class="sub-section-title">Conference Proceedings</h3>
 
     <!-- Publication 1 -->
-    <details class="publication-item" data-tags="dynamical systems">
+    <details class="publication-item" data-tags="cardiovascular system modeling">
       <summary>
         <span class="pub-title">Non-integer Approach to Modelling Compartments of Cardiovascular Circulatory System</span>
         <span class="pub-authors">Iva Janković and Mirna Kapetina Radović</span>
         <span class="pub-venue">Proceedings of 3rd International Workshop on Mathematical Modeling and Scientific Computing, EPIC Series in Computing, Volume 104, 2024.</span>
         <div class="pub-tags">
-          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('cardiovascular system modeling')">Cardiovascular System Modeling</span>
         </div>
       </summary>
       
@@ -578,13 +587,13 @@
     </details>
 
     <!-- Publication 2 -->
-    <details class="publication-item" data-tags="dynamical systems">
+    <details class="publication-item" data-tags="biomechanics & optimal control">
       <summary>
         <span class="pub-title">Predictive Simulations Capture the Effect of Changing Stride Length and Speed on Lower Body Kinematics</span>
         <span class="pub-authors">Iva Janković, Filippo Maceratesi, Míriam Febrer-Nafría</span>
         <span class="pub-venue">The 6th International Conference Mechanical Engineering in XXI Century, December 14-15, 2023, Niš, Serbia.</span>
         <div class="pub-tags">
-          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('biomechanics & optimal control')">Biomechanics &amp; Optimal Control</span>
         </div>
       </summary>
       
@@ -603,13 +612,13 @@
     </details>
 
     <!-- Publication 3 -->
-    <details class="publication-item" data-tags="dynamical systems">
+    <details class="publication-item" data-tags="viscoelasticity & fractional calculus">
       <summary>
         <span class="pub-title">Parameter Identification of Viscoelastic Materials Using Different Deformation Velocities</span>
         <span class="pub-authors">Iva R. Janković, Nenad M. Grahovac, Miodrag M. Žigić</span>
         <span class="pub-venue">9th International Congress of the Serbian Society of Mechanics, July 5-7, 2023, Vrnjačka Banja, Serbia.</span>
         <div class="pub-tags">
-          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('viscoelasticity & fractional calculus')">Viscoelasticity &amp; Fractional Calculus</span>
         </div>
       </summary>
       
@@ -632,13 +641,13 @@
     <h3 class="sub-section-title">Poster Presentations</h3>
     
     <!-- Poster 1 -->
-    <details class="publication-item" data-tags="dynamical systems">
+    <details class="publication-item" data-tags="viscoelasticity & fractional calculus">
       <summary>
         <span class="pub-title">Parameter Identification of Viscoelastic Materials Using Different Deformation Velocities</span>
         <span class="pub-authors">Iva R. Janković, Nenad M. Grahovac, Miodrag M. Žigić</span>
         <span class="pub-venue">Summer School “Mechanics of active soft materials: experiments, theory, numerics, and applications”</span>
         <div class="pub-tags">
-          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('dynamical systems')">Dynamical Systems</span>
+          <span class="pub-tag" onclick="event.preventDefault(); triggerTag('viscoelasticity & fractional calculus')">Viscoelasticity &amp; Fractional Calculus</span>
         </div>
       </summary>
       
@@ -676,7 +685,6 @@
         }
       });
 
-      // Sync active filter pill if query matches a tag button
       document.querySelectorAll('.filter-btn').forEach(btn => {
         const filterVal = btn.getAttribute('data-filter');
         if ((query === '' && filterVal === 'all') || query === filterVal) {
@@ -705,5 +713,4 @@
   </script>
 
 </body>
-</html>
 </html>
